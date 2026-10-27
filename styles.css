@@ -29,6 +29,8 @@ body {
     font-weight: bold;
     display: grid;
     place-items: center;
+
+    position: relative;
 }
 
 [data-category="maantieto"] { background: forestgreen }
@@ -75,4 +77,20 @@ body {
 
 .player-image {
     width: 5rem;
+}
+
+.token {
+    background: green;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 0.15rem solid black;
+    border-radius: 100%;
+    color: darkred;
+
+    display: grid;
+    place-items: center;
+
+    position: absolute;
+    right: 0rem;
+    bottom: 0rem;
 }
