@@ -87,6 +87,10 @@ function RollDice() {
 
     var currentCategory = CATEGORIES[gameState.player.position % CATEGORIES.length];
 
+    //var questionData = await getQuestion(currentCategory.id);
+
+    //ShowQuestion(questionData);
+
     getQuestion(currentCategory.id);
 
 }
@@ -120,7 +124,17 @@ async function getQuestion(targetCategory) {
         })
     });
 
+    if (!response.ok) {
+        throw new Error("Tapahtui ongelma :(");
+    }
+
     var data = await response.json();
     console.log(data)
-    console.log(data[0])
+    console.log(data[0].question)
+
+    return data[0]
+}
+
+function ShowQuestion(questionData) {
+    playerQuestionText.innerHTML = questionData.question;
 }
