@@ -76,7 +76,7 @@ function CreateBoard() {
     }
 }
 
-function RollDice() {
+async function RollDice() {
     var diceResult = Math.floor(Math.random() * 6) + 1;
 
     diceBoxElement.textContent = diceResult;
@@ -86,12 +86,14 @@ function RollDice() {
     UpdateTokens();
 
     var currentCategory = CATEGORIES[gameState.player.position % CATEGORIES.length];
-
-    //var questionData = await getQuestion(currentCategory.id);
-
-    //ShowQuestion(questionData);
-
-    getQuestion(currentCategory.id);
+    
+        try {
+            var questionData = await getQuestion(currentCategory.id);
+            ShowQuestion(questionData);
+        }
+        catch (error) {
+            playerQuestionText.innerHTML = error;
+        }
 
 }
 
@@ -130,9 +132,9 @@ async function getQuestion(targetCategory) {
 
     var data = await response.json();
     console.log(data)
-    console.log(data[0].question)
+    console.log(data.questions[0].question)
 
-    return data[0]
+    return data.questions[0]
 }
 
 function ShowQuestion(questionData) {
