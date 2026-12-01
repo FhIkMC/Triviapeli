@@ -11,7 +11,7 @@ const gameState = {
     player: {
         name: "Player",
         position: 0,
-        collectedCategories: new Set()
+        collectedCategories: new Set() 
     },
     computer: {
         name: "Opponent",
@@ -29,7 +29,7 @@ const rollButtonElement = document.querySelector("#roll-button");
 const diceBoxElement = document.querySelector("#dice-box");
 var playerQuestionText = document.querySelector("#question-text");
 var questionCategoryElement = document.querySelector("#question-category");
-var questionAnswerElement = document.querySelector("#question-answer");
+var questionAnswerElement = document.querySelector("#question-answers");
 var feedbackElement = document.querySelector("#feedback");
 var questionPanelElement = document.querySelector("#question-panel");
 
@@ -81,6 +81,7 @@ function CreateBoard() {
 }
 
 async function RollDice() {
+    rollButtonElement.disabled = true;
     var diceResult = Math.floor(Math.random() * 6) + 1;
 
     diceBoxElement.textContent = diceResult;
@@ -154,12 +155,24 @@ function ShowQuestion(questionData) {
         answerButton.classList = "answerButton";
         answerButton.innerHTML = answer;
 
-        answerButton.addEventListener("click", CheckAnswer(index, questionData));
+        answerButton.addEventListener("click", function() {CheckAnswer(index, questionData)});
 
         questionAnswerElement.append(answerButton);
     });
 }
 
 function CheckAnswer(selectedIndex, questionData) {
-
+    var answerButtons = document.querySelectorAll(".answerButton")
+    answerButtons.forEach((button) => {
+        button.disabled = true;
+    });
+    if (selectedIndex == questionData.correctAnswer) {
+        feedbackElement.innerHTML = "Vastasit oikein!";
+        gameState.player.collectedCategories.add(questionData.category);
+    }
+    else {
+         feedbackElement.innerHTML = "Vastasit väärin!";
+    }
+    feedbackElement.innerHTML = feedbackElement.innerHTML + " " + questionData.explanation;
+    rollButtonElement.disabled = false;
 }
