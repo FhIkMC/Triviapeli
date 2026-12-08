@@ -57,7 +57,7 @@ body {
 
 .player-card {
     background: rgb(2, 63, 0);
-    border-radius: 10rem;
+    border-radius: 1rem;
     padding: 1rem;
 }
 
@@ -93,4 +93,33 @@ body {
     position: absolute;
     right: 0rem;
     bottom: 0rem;
+}
+
+.question-panel {
+    background: gray;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.question-text {
+    color: black;
+}
+
+.answerButton {
+    border-radius: 1rem;
+    border: .2rem solid black;
+    padding: 0.3rem;
+    margin-top: 0.2rem;
+}
+
+.question-answers {
+    display: grid;
+}
+
+.wrong {
+    background: rgb(255, 66, 66)
+}
+
+.correct {
+    background: lightgreen
 }
